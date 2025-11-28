@@ -1,0 +1,18 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Dashboard Clima Agrícola</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script defer src="dashboard.js"></script>
+</head>
+<body>
+  <h1>Dashboard Clima Agrícola</h1>
+  <button onclick="logout()">Cerrar sesión</button>
+  <button onclick="fetchLiveAndSave()">Actualizar datos (OpenWeather)</button>
+  <div id="contenedor"></div>
+
+  <h3>Temperaturas recientes</h3>
+  <canvas id="chartTemps" width="800" height="300"></canvas>
+</body>
+</html>

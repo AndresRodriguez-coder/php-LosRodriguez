@@ -1,0 +1,25 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><title>Login</title></head>
+<body>
+  <h2>Login</h2>
+  <input id="correo" placeholder="correo">
+  <input id="password" type="password" placeholder="contraseña">
+  <button onclick="login()">Entrar</button>
+  <p id="msg"></p>
+<script>
+async function login(){
+  const correo=document.getElementById('correo').value;
+  const password=document.getElementById('password').value;
+  const res = await fetch('../backend/auth/login.php', {
+    method:'POST',
+    headers:{'Content-Type':'application/json'},
+    body: JSON.stringify({correo,password})
+  });
+  const data = await res.json();
+  if(res.ok){ localStorage.setItem('usuario', data.usuario); location.href='index.html'; }
+  else document.getElementById('msg').innerText = data.error || 'Error';
+}
+</script>
+</body>
+</html>
