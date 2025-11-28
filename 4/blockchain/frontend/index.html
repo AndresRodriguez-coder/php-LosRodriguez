@@ -1,0 +1,39 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Dashboard - Blockchain Certificación</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script defer src="dashboard.js"></script>
+  <style>body{font-family:Arial;background:#f6f8fa;padding:20px;}button{padding:8px 12px;border-radius:6px;border:none;background:#1A73E8;color:#fff;cursor:pointer;margin-right:6px;}</style>
+</head>
+<body>
+  <h1>Dashboard - Certificación Orgánica</h1>
+  <div style="margin-bottom:12px;">
+    <button onclick="logout()">Cerrar sesión</button>
+    <button onclick="loadProductos()">Ver productos</button>
+    <button onclick="loadTransacciones()">Ver blockchain</button>
+    <button onclick="emitirCertificado()">Emitir certificado (producto seleccionado)</button>
+    <button onclick="window.open('../backend/api/reporte_pdf.php','_blank')">Reporte PDF</button>
+  </div>
+
+  <div style="display:flex;gap:20px;">
+    <div style="flex:1;">
+      <h3>Productos</h3>
+      <div id="productos"></div>
+      <hr>
+      <h4>Registrar producto</h4>
+      <input id="p_nombre" placeholder="Nombre" style="width:100%;padding:6px;margin:6px 0;">
+      <textarea id="p_desc" placeholder="Descripción" style="width:100%;padding:6px;margin:6px 0;"></textarea>
+      <input id="p_productor" placeholder="ID productor (ej: 1)" style="width:100%;padding:6px;margin:6px 0;">
+      <button onclick="registrarProducto()">Registrar</button>
+    </div>
+
+    <div style="flex:1;">
+      <h3>Blockchain (transacciones)</h3>
+      <canvas id="chartBlocks" width="400" height="200"></canvas>
+      <div id="transacciones"></div>
+    </div>
+  </div>
+</body>
+</html>

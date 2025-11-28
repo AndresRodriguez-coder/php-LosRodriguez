@@ -1,0 +1,33 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><title>Login - Blockchain Certificación</title></head>
+<body style="font-family:Arial;display:flex;align-items:center;justify-content:center;height:100vh;background:#f4f6f8;">
+  <div style="background:white;padding:24px;border-radius:8px;box-shadow:0 2px 10px rgba(0,0,0,0.1);width:320px;">
+    <h2>Iniciar sesión</h2>
+    <input id="correo" placeholder="correo" style="width:100%;padding:8px;margin:6px 0;">
+    <input id="password" placeholder="contraseña" type="password" style="width:100%;padding:8px;margin:6px 0;">
+    <button onclick="login()" style="width:100%;padding:10px;background:#1A73E8;color:white;border:none;border-radius:4px;">Entrar</button>
+    <p id="msg" style="color:red"></p>
+  </div>
+
+<script>
+async function login(){
+  const correo = document.getElementById('correo').value;
+  const password = document.getElementById('password').value;
+  const res = await fetch('../backend/auth/login.php', {
+    method:'POST',
+    headers: {'Content-Type':'application/json'},
+    body: JSON.stringify({correo,password})
+  });
+  const data = await res.json();
+  if(res.ok){
+    localStorage.setItem('usuario', data.usuario);
+    localStorage.setItem('rol', data.rol);
+    window.location.href = 'index.html';
+  } else {
+    document.getElementById('msg').innerText = data.error || 'Error';
+  }
+}
+</script>
+</body>
+</html>
