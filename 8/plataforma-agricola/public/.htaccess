@@ -1,0 +1,2 @@
+RewriteEngine On 
+RewriteCond (.*)$ index.php?path=$1 [QSA,L] 
