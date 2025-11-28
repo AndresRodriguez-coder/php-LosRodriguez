@@ -1,0 +1,26 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><title>Login - Tienda Orgánica</title></head>
+<body style="font-family:Arial;padding:20px;">
+  <h2>Iniciar sesión</h2>
+  <input id="correo" placeholder="correo"><br><br>
+  <input id="password" placeholder="contraseña" type="password"><br><br>
+  <button onclick="login()">Entrar</button>
+  <p id="msg" style="color:red"></p>
+
+<script>
+async function login(){
+  const correo = document.getElementById('correo').value;
+  const password = document.getElementById('password').value;
+  const res = await fetch('../backend/api/auth/login.php', {
+    method:'POST',
+    headers:{'Content-Type':'application/json'},
+    body: JSON.stringify({correo,password})
+  });
+  const data = await res.json();
+  if(res.ok){ localStorage.setItem('usuario', data.usuario); location.href='index.html'; }
+  else document.getElementById('msg').innerText = data.error || 'Error';
+}
+</script>
+</body>
+</html>
