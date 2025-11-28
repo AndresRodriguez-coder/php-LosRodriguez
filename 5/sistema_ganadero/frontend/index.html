@@ -1,0 +1,53 @@
+<!-- frontend/index.html -->
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <title>Dashboard - Sistema Ganadero</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script defer src="dashboard.js"></script>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header>
+    <h1>Sistema Ganadero</h1>
+    <div>
+      <button onclick="logout()">Cerrar sesión</button>
+      <button onclick="window.location.href='login.html'">Cambiar usuario</button>
+    </div>
+  </header>
+
+  <main>
+    <section>
+      <h2>Acciones</h2>
+      <button onclick="loadAnimales()">Ver Animales</button>
+      <button onclick="document.getElementById('formNuevo').scrollIntoView()">Registrar Animal</button>
+      <button onclick="window.open('../backend/api/reporte_excel.php')">Exportar CSV</button>
+      <button onclick="window.open('../backend/api/reporte_pdf.php')">Exportar PDF</button>
+    </section>
+
+    <section id="lista">
+      <!-- lista de animales -->
+    </section>
+
+    <section id="formNuevo">
+      <h3>Registrar Nuevo Animal</h3>
+      <input id="arete" placeholder="Arete">
+      <input id="especie" placeholder="Especie">
+      <input id="raza" placeholder="Raza">
+      <select id="sexo"><option value="H">Hembra</option><option value="M">Macho</option></select>
+      <input id="fecha_nacimiento" type="date">
+      <input id="peso_actual" placeholder="Peso (kg)">
+      <input id="padre_id" placeholder="ID Padre (opcional)">
+      <input id="madre_id" placeholder="ID Madre (opcional)">
+      <button onclick="registrarAnimal()">Registrar</button>
+    </section>
+
+    <section>
+      <h3>Estadísticas</h3>
+      <canvas id="chartEspecies" width="400" height="150"></canvas>
+    </section>
+  </main>
+
+</body>
+</html>

@@ -1,0 +1,45 @@
+<!-- frontend/login.html -->
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <title>Login - Sistema Ganadero</title>
+  <style>
+    body{font-family:Arial;background:#f3f6f8;display:flex;align-items:center;justify-content:center;height:100vh;}
+    .card{background:#fff;padding:24px;border-radius:8px;box-shadow:0 6px 18px rgba(0,0,0,0.08);width:340px;}
+    input{width:100%;padding:10px;margin:8px 0;border:1px solid #ddd;border-radius:6px;}
+    button{width:100%;padding:10px;border:0;background:#1A2D7A;color:#fff;border-radius:6px;cursor:pointer;}
+    .msg{color:red;margin-top:8px;}
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h2>Iniciar sesión</h2>
+    <input id="email" type="email" placeholder="correo@dominio.com">
+    <input id="password" type="password" placeholder="Contraseña">
+    <button onclick="login()">Entrar</button>
+    <p id="msg" class="msg"></p>
+  </div>
+
+<script>
+async function login(){
+  document.getElementById('msg').innerText = '';
+  const email = document.getElementById('email').value;
+  const password = document.getElementById('password').value;
+  const res = await fetch('../backend/auth/login.php', {
+    method:'POST',
+    headers:{'Content-Type':'application/json'},
+    body: JSON.stringify({email,password})
+  });
+  const data = await res.json();
+  if(res.ok){
+    localStorage.setItem('usuario', data.usuario);
+    localStorage.setItem('rol', data.rol);
+    location.href = 'index.html';
+  } else {
+    document.getElementById('msg').innerText = data.error || 'Error de conexión';
+  }
+}
+</script>
+</body>
+</html>
