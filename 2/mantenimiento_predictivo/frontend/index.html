@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Dashboard Mantenimiento Predictivo</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script defer src="dashboard.js"></script>
+  <style>
+    body { font-family: Arial; background: #f6f8fa; padding: 20px; }
+    h2 { color: #333; }
+    canvas { border: 1px solid #ddd; border-radius: 10px; }
+
+    h1 { color: #333; }
+    .tarjeta {
+      border: 1px solid #ddd;
+      border-radius: 10px;
+      background: #fff;
+      padding: 10px;
+      margin: 10px;
+      width: 250px;
+      display: inline-block;
+      vertical-align: top;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    }
+    .alerta { background: #fee; border-left: 5px solid red; }
+  </style>
+</head>
+<body>
+  <h1>Dashboard de Mantenimiento Predictivo</h1>
+  <h2>Gráfico de Niveles de Riesgo</h2>
+  <canvas id="graficoAlertas" width="600" height="300"></canvas>
+  <button onclick="listarEquipos()">Equipos</button>
+  <button onclick="listarSensores()">Sensores</button>
+  <button onclick="listarAlertas()">Alertas</button>
+
+  <div id="contenido"></div>
+</body>
+</html>

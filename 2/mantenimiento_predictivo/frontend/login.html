@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Iniciar Sesión - Mantenimiento Predictivo</title>
+  <style>
+    body { font-family: Arial; display:flex; justify-content:center; align-items:center; height:100vh; background:#f6f8fa; }
+    .login { background:white; padding:30px; border-radius:10px; box-shadow:0 2px 8px rgba(0,0,0,0.2); }
+    input { display:block; margin:10px 0; padding:10px; width:250px; }
+    button { background:#1A73E8; color:white; border:none; padding:10px; border-radius:5px; cursor:pointer; }
+    button:hover { background:#155ab6; }
+    .error { color:red; }
+  </style>
+</head>
+<body>
+  <div class="login">
+    <h2>Iniciar Sesión</h2>
+    <input type="email" id="correo" placeholder="Correo">
+    <input type="password" id="password" placeholder="Contraseña">
+    <button onclick="login()">Entrar</button>
+    <p id="mensaje" class="error"></p>
+  </div>
+
+  <script>
+    async function login() {
+      const correo = document.getElementById('correo').value;
+      const password = document.getElementById('password').value;
+      const mensaje = document.getElementById('mensaje');
+      mensaje.textContent = '';
+
+      const res = await fetch('../backend/auth/login.php', {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({correo, password})
+      });
+
+      const data = await res.json();
+      if (res.ok) {
+        localStorage.setItem('usuario', data.usuario);
+        window.location.href = 'index.html';
+      } else {
+        mensaje.textContent = data.error || 'Error de conexión';
+      }
+    }
+  </script>
+</body>
+</html>
